@@ -1,0 +1,242 @@
+body {
+  background: #1e1e2f;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+.heart {
+  position: relative;
+  width: 100px;
+  height: 90px;
+  background: red;
+  margin: 0 auto;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeIn 2s ease-in 0.5s forwards, heartbeat 1s ease-in-out 2.5s infinite;
+}
+
+.heart-wrapper {
+  transform: rotate(-45deg); /* ✅ Угол наклона фиксирован */
+  display: inline-block;
+  animation: fadeIn 2s ease-in 0.5s forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 90px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -50px;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 50px;
+}
+
+.message {
+  font-size: 1.2em;
+  margin-bottom: 30px; /* 🔼 Добавлен отступ снизу */
+  opacity: 0;
+  animation: fadeIn 3s ease-in 2s forwards;
+}
+
+#loveBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  opacity: 0;
+  animation: fadeIn 2s ease-in 2.5s forwards;
+  padding: 10px 20px;
+  font-size: 1em;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  z-index: 10; /* 🔼 Чтобы не перекрывалось другими элементами */
+}
+
+#loveBtn:hover {
+  background: #ff1f4a;
+}
+
+#explosion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.heart-particle {
+  position: absolute;
+  width: 20px;
+  height: 18px;
+  background: red;
+  transform: rotate(45deg);
+  animation: fly 1s ease-out forwards;
+}
+
+.heart-particle::before,
+.heart-particle::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 18px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart-particle::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart-particle::after {
+  top: 0;
+  left: -10px;
+}
+
+#musicToggle {
+  position: fixed;
+  top: 20px;       /* 🔼 Расположение сверху */
+  left: 50%;       /* По центру */
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  font-size: 1em;
+  background: #ffb3c6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 2s ease-in 2.5s forwards;
+}
+
+#galleryBtn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  opacity: 0;
+  animation: fadeIn 2s ease-in 2.5s forwards;
+  padding: 10px 16px;
+  font-size: 1em;
+  background: #ff85a2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#photoGallery {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  width: 90vw;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#photoGallery.show {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.collage img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.collage img:hover {
+  transform: scale(1.05);
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.grid img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes fly {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0.5) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes popIn {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fly {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0.5) rotate(720deg);
+    opacity: 0;
+  }
+}
